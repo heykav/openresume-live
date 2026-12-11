@@ -1,23 +1,12 @@
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/hud/banner.svg?v=brand">
-  <source media="(prefers-color-scheme: light)" srcset=".github/hud/banner-light.svg?v=brand">
-  <img src=".github/hud/banner.svg?v=brand" width="100%" alt="openresume-live header, part of github.com/heykav">
-</picture>
-
-<p>
-<a href="https://heykav.github.io/openresume-live/"><img src="https://img.shields.io/badge/live-demo-00FF66?style=for-the-badge&labelColor=090A09" alt="live: demo" /></a>
-<a href="https://github.com/heykav/openresume-live"><img src="https://img.shields.io/badge/built%20with-TypeScript-B6FF2E?style=for-the-badge&labelColor=090A09&logo=typescript" alt="built with: TypeScript" /></a>
-<a href="https://github.com/heykav/openresume-live/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-see%20LICENSE-00FF66?style=for-the-badge&labelColor=090A09" alt="license: see LICENSE" /></a>
-<a href="https://github.com/heykav"><img src="https://img.shields.io/badge/more-heykav-F4F5F2?style=for-the-badge&labelColor=090A09" alt="more: heykav" /></a>
-</p>
-
-<sub><a href="#run-locally">Run locally</a> · <a href="#work-with-your-draft">Work with your draft</a> · <a href="#checks">Checks</a> · <a href="#deploy-to-github-pages">Deploy to GitHub Pages</a> · <a href="#privacy">Privacy</a></sub>
-
-</div>
-
 # OpenResume Live
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/card-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/card-light.svg">
+  <img src="docs/img/card-dark.svg" width="640" alt="openresume-live card in a terminal window">
+</picture>
+</p>
 
 OpenResume Live is a browser-based resume and portfolio editor. Edit your profile, experience, education, and skills beside a portfolio preview that updates as you write. Switch to a clean resume layout to print or save as PDF.
 
