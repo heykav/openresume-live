@@ -1,5 +1,13 @@
 # OpenResume Live
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/card-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/card-light.svg">
+  <img src="docs/img/card-dark.svg" width="640" alt="openresume-live card in a terminal window">
+</picture>
+</p>
+
 OpenResume Live is a browser-based resume and portfolio editor. Edit your profile, experience, education, and skills beside a portfolio preview that updates as you write. Switch to a clean resume layout to print or save as PDF.
 
 The starter profile is illustrative sample content. Replace it with your own details before sharing or printing. This MVP does not use AI inference.
