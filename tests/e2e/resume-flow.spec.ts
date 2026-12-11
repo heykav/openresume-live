@@ -291,6 +291,45 @@ test.describe('OpenResume Live editor', () => {
     await expect(page.locator('.portfolio-page')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
   })
 
+  test('imports JSON Resume, switches templates, and downloads JSON Resume and a website', async ({ page }) => {
+    await page.goto('/')
+    await page.locator('input[type="file"]').evaluate((element) => {
+      const transfer = new DataTransfer()
+      const doc = { basics: { name: 'Ada Park', label: 'Data engineer' }, work: [{ name: 'Acme', position: 'Engineer', startDate: '2021' }], skills: [{ name: 'SQL' }] }
+      transfer.items.add(new File([JSON.stringify(doc)], 'resume.json', { type: 'application/json' }))
+      const input = element as HTMLInputElement
+      input.files = transfer.files
+      input.dispatchEvent(new Event('change', { bubbles: true }))
+    })
+    const dialog = page.getByRole('dialog', { name: 'Review before replacing' })
+    await expect(dialog.getByLabel('Import: full name')).toHaveValue('Ada Park')
+    await expect(dialog.getByLabel('Experience 1: dates')).toHaveValue('2021 — now')
+    await page.getByRole('button', { name: 'Replace current draft' }).click()
+    await expect(page.getByLabel('Full name')).toHaveValue('Ada Park')
+
+    const jsonDownload = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Export JSON Resume' }).click()
+    expect((await jsonDownload).suggestedFilename()).toBe('resume.json')
+
+    if ((page.viewportSize()?.width ?? 0) <= 760) await page.getByRole('button', { name: 'See preview' }).click()
+    await page.getByRole('button', { name: 'Resume', exact: true }).click()
+    await page.getByLabel('Resume template').selectOption('serif')
+    await expect(page.locator('.resume-page')).toHaveAttribute('data-template', 'serif')
+    if ((page.viewportSize()?.width ?? 0) <= 760) await page.getByRole('button', { name: 'Back to editing' }).click()
+
+    const siteDownload = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Download website' }).click()
+    const site = await siteDownload
+    expect(site.suggestedFilename()).toBe('index.html')
+    const { readFile } = await import('node:fs/promises')
+    const html = await readFile((await site.path()) as string, 'utf8')
+    expect(html).toContain('<h1>Ada Park</h1>')
+    expect(html).toContain('Georgia')
+    await page.reload()
+    if ((page.viewportSize()?.width ?? 0) <= 760) await page.getByRole('button', { name: 'See preview' }).click()
+    await expect(page.getByLabel('Resume template')).toHaveValue('serif')
+  })
+
   test('validates and imports a JSON draft without losing the current draft on failure', async ({ page }) => {
     await page.goto('/')
     const fileInput = page.locator('input[type="file"]')
