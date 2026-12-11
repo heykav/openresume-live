@@ -8,6 +8,17 @@
 </picture>
 </p>
 
+<p align="center">
+  <a href="https://heykav.github.io/openresume-live/"><img src="https://img.shields.io/badge/Open%20the%20live%20demo-openresume--live-00FF66?style=for-the-badge&labelColor=0d0e0c" alt="Open the live openresume-live demo"></a>
+  &nbsp;&nbsp;
+  <a href="#run-locally"><img src="https://img.shields.io/badge/Run%20locally-Run%20locally-161715?style=for-the-badge&labelColor=0d0e0c" alt="Run openresume-live locally"></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/heykav/openresume-live/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-view-161715?style=for-the-badge&labelColor=0d0e0c" alt="View the license"></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/heykav"><img src="https://img.shields.io/badge/More%20by-heykav-161715?style=for-the-badge&labelColor=0d0e0c" alt="More projects by heykav"></a>
+</p>
+
+
 OpenResume Live is a browser-based resume and portfolio editor. Edit your profile, experience, education, and skills beside a portfolio preview that updates as you write. Switch to a clean resume layout to print or save as PDF.
 
 The starter profile is illustrative sample content. Replace it with your own details before sharing or printing. This MVP does not use AI inference.
@@ -55,3 +66,16 @@ The app is a static site with no server, secrets, or environment variables. GitH
 ## Privacy
 
 Resume data stays in browser local storage and is not sent to an OpenResume server. See [PRIVACY.md](./PRIVACY.md) for details.
+
+## More from heykav
+
+Other things I have built, in the same spirit: each README says what the code does not do.
+
+<p align="center">
+<a href="https://github.com/heykav/authpilot"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/heykav/heykav/main/assets/cards/authpilot.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/heykav/heykav/main/assets/cards/authpilot-light.svg"><img src="https://raw.githubusercontent.com/heykav/heykav/main/assets/cards/authpilot.svg" width="49%" alt="authpilot"></picture></a>
+<a href="https://tend.krishnaanubhav.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/heykav/heykav/main/assets/cards/tend.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/heykav/heykav/main/assets/cards/tend-light.svg"><img src="https://raw.githubusercontent.com/heykav/heykav/main/assets/cards/tend.svg" width="49%" alt="Tend"></picture></a>
+<a href="https://github.com/heykav/photoface"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/heykav/heykav/main/assets/cards/photoface.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/heykav/heykav/main/assets/cards/photoface-light.svg"><img src="https://raw.githubusercontent.com/heykav/heykav/main/assets/cards/photoface.svg" width="49%" alt="photoface"></picture></a>
+<a href="https://github.com/heykav/pe-financial-calculator"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/heykav/heykav/main/assets/cards/pe-financial-calculator.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/heykav/heykav/main/assets/cards/pe-financial-calculator-light.svg"><img src="https://raw.githubusercontent.com/heykav/heykav/main/assets/cards/pe-financial-calculator.svg" width="49%" alt="Rivet"></picture></a>
+</p>
+
+<p align="center"><a href="https://github.com/heykav">github.com/heykav</a> · <a href="https://krishnaanubhav.com">krishnaanubhav.com</a> · <a href="https://krishnaanubhav.com/newsletter/">Newsletter</a></p>
