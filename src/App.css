@@ -753,3 +753,33 @@
 .resume-page.template-minimal .resume-section-heading > h3 { color: #111111; }
 .resume-page.template-serif .resume-section-heading > h3 { color: #8a3b23; }
 .resume-page:is(.template-modern, .template-minimal, .template-serif) .resume-section-heading { border-bottom-color: rgba(0, 0, 0, 0.15); }
+.resume-page.template-compact { background: #ffffff; color: #1f2328; line-height: 1.35; }
+.resume-page.template-compact .resume-section { padding-top: 10px; }
+.resume-page.template-compact .resume-entry { margin-top: 6px; }
+.resume-page.template-compact .resume-header { border-bottom-color: #0f766e; }
+.resume-page.template-compact .resume-section-heading > h3 { color: #0f766e; }
+.resume-page.template-executive { background: #ffffff; color: #0b1f3a; font-family: Georgia, "Times New Roman", serif; }
+.resume-page.template-executive .resume-header { border-bottom: 3px double #1e3a5f; }
+.resume-page.template-executive .resume-section { padding-top: 22px; }
+.resume-page.template-executive .resume-section-heading > h3 { color: #1e3a5f; letter-spacing: 1.4px; }
+.resume-page:is(.template-compact, .template-executive) :is(h2, h4) { color: inherit; }
+.resume-page:is(.template-compact, .template-executive) :is(p, li, ul, span, .resume-contact, .resume-entry-sub) { color: inherit; opacity: 0.85; }
+.resume-page:is(.template-compact, .template-executive) .resume-section-heading { border-bottom-color: rgba(0, 0, 0, 0.15); }
+.resume-score-panel { margin: 0 10px 12px; border: 1px solid var(--line); background: var(--app-bg); }
+.resume-score-panel summary { display: flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; cursor: pointer; list-style: none; }
+.resume-score-panel summary::-webkit-details-marker { display: none; }
+.resume-score-panel summary > span { display: grid; gap: 3px; }
+.resume-score-panel summary strong { color: var(--ink); font-size: 10px; font-weight: 650; }
+.resume-score-panel summary small { color: var(--muted); font-size: 9px; }
+.resume-score-panel summary > b { color: var(--gold-highlight); font: 15px var(--mono); white-space: nowrap; }
+.resume-score-panel summary > b i { color: var(--muted); font-size: 9px; font-style: normal; }
+.ats-checks .score-criteria { margin: 0; padding: 0; list-style: none; }
+.ats-checks .score-criterion { width: 100%; }
+.template-picker select:focus-visible, .rail-action:focus-visible, .score-criterion:focus-visible { outline: 2px solid var(--gold-highlight); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .template-picker select, .rail-action { min-height: 44px; }
+  .template-picker select { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

@@ -3,6 +3,7 @@ import './App.css'
 import { DEFAULT_RESUME, parseResumeJson, readResume, saveResume, type EducationEntry, type ExperienceEntry, type Resume } from './lib/resume'
 import { extractResumeText, mapResumeTextToDraft } from './lib/document-import'
 import { safeLinkedInUrl, scoreResume, type ResumeScoreSection } from './lib/resume-score'
+import { runAtsChecks } from './lib/ats-checks'
 import { fromJsonResume, isJsonResume, toJsonResume } from './lib/json-resume'
 import { TEMPLATES, readTemplate, renderStaticSite, saveTemplate, type TemplateId } from './lib/static-site'
 
@@ -291,6 +292,8 @@ function App() {
   const [importReview, setImportReview] = useState<ImportReview | null>(null)
   const [isImporting, setIsImporting] = useState(false)
   const resumeScore = scoreResume(resume)
+  const atsChecks = runAtsChecks(resume)
+  const atsPassed = atsChecks.filter((check) => check.passed).length
   const startedSections = sections.filter(({ id }) => sectionHasContent(resume, id))
   resumeRef.current = resume
 
@@ -476,6 +479,11 @@ function App() {
             <div className="score-meter" role="progressbar" aria-label="Resume completeness score" aria-valuemin={0} aria-valuemax={100} aria-valuenow={resumeScore.score}><span style={{ transform: `scaleX(${resumeScore.score / 100})` }} /></div>
             <p className="score-disclaimer">A writing checklist, not an ATS, hiring, or job-fit prediction.</p>
             <div className="score-criteria">{resumeScore.criteria.map((criterion) => <button key={criterion.id} type="button" className={`score-criterion ${criterion.earned === criterion.possible ? 'complete' : ''}`} onClick={() => goToScoreSection(criterion.section)}><span><strong>{criterion.label}</strong><small>{criterion.earned === criterion.possible ? 'Looking good' : criterion.tip}</small></span><b>{criterion.earned}<i>/{criterion.possible}</i></b></button>)}</div>
+          </details>
+          <details className="resume-score-panel ats-checks">
+            <summary><span><strong>Plain-text checks</strong><small>Readable by people and software</small></span><b>{atsPassed}<i>/{atsChecks.length}</i></b></summary>
+            <p className="score-disclaimer">Common formatting rules, not a simulation of any hiring system.</p>
+            <ul className="score-criteria" aria-label="Plain-text checks">{atsChecks.map((check) => <li key={check.id}><button type="button" className={`score-criterion ${check.passed ? 'complete' : ''}`} onClick={() => goToScoreSection(check.section)}><span><strong><span className="visually-hidden">{check.passed ? 'Passed: ' : 'Needs work: '}</span>{check.label}</strong><small>{check.passed ? 'Looking good' : check.tip}</small></span><b aria-hidden="true">{check.passed ? '✓' : '!'}</b></button></li>)}</ul>
           </details>
           <nav className="section-nav" aria-label="Edit resume section">{sections.map((section, index) => {
             const started = startedSections.some(({ id }) => id === section.id)
