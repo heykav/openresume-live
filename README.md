@@ -7,10 +7,10 @@
 </picture>
 
 <p>
-<a href="https://heykav.github.io/openresume-live/"><img src="https://img.shields.io/badge/live-demo-00FF66?style=for-the-badge&labelColor=090A09" alt="live: demo" /></a>
-<a href="https://github.com/heykav/openresume-live"><img src="https://img.shields.io/badge/built%20with-TypeScript-B6FF2E?style=for-the-badge&labelColor=090A09&logo=typescript" alt="built with: TypeScript" /></a>
-<a href="https://github.com/heykav/openresume-live/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-see%20LICENSE-00FF66?style=for-the-badge&labelColor=090A09" alt="license: see LICENSE" /></a>
-<a href="https://github.com/heykav"><img src="https://img.shields.io/badge/more-heykav-F4F5F2?style=for-the-badge&labelColor=090A09" alt="more: heykav" /></a>
+<a href="https://heykav.github.io/openresume-live/"><img src="https://img.shields.io/badge/live-demo-00e5ff?style=for-the-badge&labelColor=05060d" alt="live: demo" /></a>
+<a href="https://github.com/heykav/openresume-live"><img src="https://img.shields.io/badge/built%20with-TypeScript-ff2bd6?style=for-the-badge&labelColor=05060d&logo=typescript" alt="built with: TypeScript" /></a>
+<a href="https://github.com/heykav/openresume-live/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-see%20LICENSE-7cff6b?style=for-the-badge&labelColor=05060d" alt="license: see LICENSE" /></a>
+<a href="https://github.com/heykav"><img src="https://img.shields.io/badge/more-heykav-e8f1ff?style=for-the-badge&labelColor=05060d" alt="more: heykav" /></a>
 </p>
 
 <sub><a href="#run-locally">Run locally</a> · <a href="#work-with-your-draft">Work with your draft</a> · <a href="#checks">Checks</a> · <a href="#deploy-to-github-pages">Deploy to GitHub Pages</a> · <a href="#privacy">Privacy</a></sub>
