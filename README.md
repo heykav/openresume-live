@@ -19,9 +19,10 @@ npm run dev
 - **Export draft** downloads a JSON backup; **Import resume** can read PDF and DOCX resumes locally, or restore an OpenResume JSON backup. Review the detected details before replacing your draft. Text extraction is best-effort; scanned-image PDFs are not supported.
 - Add a LinkedIn profile URL to show a safe external link in your preview. OpenResume does not sign in to, fetch, or scrape LinkedIn.
 - The resume score is a transparent 0–100 completeness checklist: profile basics (20), about (15), experience details (25), measurable outcomes (15), education (10), skills (10), and a portfolio or LinkedIn link (5). It is not an ATS score, job-fit assessment, or prediction of hiring outcomes. Use the criteria and tips to find details you may want to add.
-- **Templates:** in the Resume view, pick Classic, Modern, Minimal, or Serif. The choice is remembered in this browser and is used by Save as PDF and Download website.
+- **Templates:** in the Resume view, pick Classic, Modern, Minimal, Serif, Compact, or Executive. The choice is remembered in this browser and is used by Save as PDF and Download website.
 - **JSON Resume:** **Export JSON Resume** downloads `resume.json` in the open [JSON Resume](https://jsonresume.org/schema) format, which works with other tools that use that format. **Import resume** accepts JSON Resume files too. Fields OpenResume cannot show (projects, awards, and so on) are skipped on import.
 - **Download website:** saves a single `index.html` of your resume in the chosen template. It has no scripts, no trackers, and no outside requests. To share it, upload that one file to any static host (GitHub Pages, Cloudflare Pages, Netlify Drop, or your own server). Nothing is published until you upload it yourself.
+- **Plain-text checks** list eight formatting rules (valid email, job title, dates with years, short bullets, no emoji or decorative symbols, and more) that help software and people read your resume. They are common-sense rules, not a simulation of any hiring system. Click a check to jump to the section.
 - **Save as PDF** opens the browser print dialog with the resume layout selected.
 - **Restore sample content** replaces the current draft after confirmation.
 

@@ -1,13 +1,15 @@
 import type { Resume } from './resume'
 import { safeLinkedInUrl } from './resume-score'
 
-export type TemplateId = 'classic' | 'modern' | 'minimal' | 'serif'
+export type TemplateId = 'classic' | 'modern' | 'minimal' | 'serif' | 'compact' | 'executive'
 
 export const TEMPLATES: { id: TemplateId; label: string; description: string }[] = [
   { id: 'classic', label: 'Classic', description: 'Dark sheet with gold accents' },
   { id: 'modern', label: 'Modern', description: 'Light page with a blue sidebar rule' },
   { id: 'minimal', label: 'Minimal', description: 'Black on white, no colour' },
   { id: 'serif', label: 'Serif', description: 'Warm paper with a book typeface' },
+  { id: 'compact', label: 'Compact', description: 'Tighter spacing to fit more on one page' },
+  { id: 'executive', label: 'Executive', description: 'Navy and slate with generous spacing' },
 ]
 
 export const TEMPLATE_STORAGE_KEY = 'openresume-live:template:v1'
@@ -37,6 +39,8 @@ const palettes: Record<TemplateId, { bg: string; page: string; ink: string; mute
   classic: { bg: '#15181a', page: '#1d2124', ink: '#f0f1ed', muted: '#c4cbcc', accent: '#d8b45a', rule: '#43494d', font: 'system-ui, -apple-system, "Segoe UI", sans-serif' },
   modern: { bg: '#eef1f6', page: '#ffffff', ink: '#14213d', muted: '#4a5568', accent: '#2457c5', rule: '#d8dee9', font: 'system-ui, -apple-system, "Segoe UI", sans-serif' },
   minimal: { bg: '#ffffff', page: '#ffffff', ink: '#111111', muted: '#444444', accent: '#111111', rule: '#cccccc', font: '"Helvetica Neue", Arial, sans-serif' },
+  compact: { bg: '#f4f4f2', page: '#ffffff', ink: '#1f2328', muted: '#57606a', accent: '#0f766e', rule: '#d0d7de', font: 'system-ui, -apple-system, "Segoe UI", sans-serif' },
+  executive: { bg: '#e7ebf0', page: '#ffffff', ink: '#0b1f3a', muted: '#475569', accent: '#1e3a5f', rule: '#cbd5e1', font: 'Georgia, "Times New Roman", serif' },
   serif: { bg: '#efe9df', page: '#fbf8f2', ink: '#2b2420', muted: '#5c5149', accent: '#8a3b23', rule: '#dccfbf', font: 'Georgia, "Times New Roman", serif' },
 }
 
@@ -118,6 +122,9 @@ export function renderStaticSite(resume: Resume, template: TemplateId): string {
     ul{margin:8px 0 0;padding-left:20px}
     .skills{display:flex;flex-wrap:wrap;gap:6px 14px;padding:0;list-style:none}
     footer{margin-top:40px;color:${p.muted};font-size:.75rem}
+    ${template === 'compact' ? 'body{font-size:14px;line-height:1.45}main{padding:32px 40px}section{margin-top:18px}article{margin-top:8px}' : ''}
+    ${template === 'executive' ? 'main{padding:64px 72px}h1{font-size:2.6rem}section{margin-top:36px}h2{letter-spacing:.14em}' : ''}
+    a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
     @media (max-width:640px){main{margin:0;padding:28px 22px}.contact{text-align:left}}
     @media print{body{background:#fff}main{margin:0;padding:0;max-width:none}footer{display:none}}
   </style>

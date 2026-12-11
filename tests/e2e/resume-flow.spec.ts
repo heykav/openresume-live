@@ -94,6 +94,15 @@ test.describe('OpenResume Live editor', () => {
     await expect(page.getByText(/not an ATS, hiring, or job-fit prediction/i)).toBeVisible()
   })
 
+  test('shows plain-text checks and flags a bad email', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('.ats-checks summary > b')).toContainText('8')
+    await page.getByLabel('Email').fill('nope')
+    await page.locator('.ats-checks summary').click()
+    await expect(page.locator('.ats-checks summary > b')).toContainText('7')
+    await expect(page.getByRole('button', { name: /Needs work: Valid email address/ })).toBeVisible()
+  })
+
   test('adds a LinkedIn profile link to the preview without scraping it', async ({ page }) => {
     await page.goto('/')
     await page.getByLabel('LinkedIn profile').fill('https://www.linkedin.com/in/avery-brooks')
