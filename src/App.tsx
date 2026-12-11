@@ -3,6 +3,8 @@ import './App.css'
 import { DEFAULT_RESUME, parseResumeJson, readResume, saveResume, type EducationEntry, type ExperienceEntry, type Resume } from './lib/resume'
 import { extractResumeText, mapResumeTextToDraft } from './lib/document-import'
 import { safeLinkedInUrl, scoreResume, type ResumeScoreSection } from './lib/resume-score'
+import { fromJsonResume, isJsonResume, toJsonResume } from './lib/json-resume'
+import { TEMPLATES, readTemplate, renderStaticSite, saveTemplate, type TemplateId } from './lib/static-site'
 
 type IconName = 'profile' | 'work' | 'school' | 'skills' | 'plus' | 'download' | 'print' | 'arrow' | 'chevron-up' | 'chevron-down' | 'close'
 type SectionId = 'profile' | 'experience' | 'education' | 'skills'
@@ -216,12 +218,12 @@ function SkillsEditor({ skills, setResume }: { skills: string[]; setResume: Disp
   )
 }
 
-function ResumePreview({ resume, onEdit }: { resume: Resume; onEdit: (section: SectionId) => void }) {
+function ResumePreview({ resume, onEdit, template = 'classic' }: { resume: Resume; onEdit: (section: SectionId) => void; template?: TemplateId }) {
   const experience = resume.experience.filter((entry) => entry.role || entry.company || entry.details)
   const education = resume.education.filter((entry) => entry.school || entry.degree)
   const linkedin = safeLinkedInUrl(resume.linkedin)
   return (
-    <article className="portfolio-page resume-page">
+    <article className={`portfolio-page resume-page template-${template}`} data-template={template}>
       <header className="resume-header">
         <div><h2>{resume.name || 'Your name'}</h2><p>{resume.title || 'Your professional title'}</p></div>
         <div className="resume-contact">{[resume.email, resume.location, resume.website].filter(Boolean).map((item) => <span key={item}>{item}</span>)}{linkedin && <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}</div>
@@ -277,6 +279,7 @@ function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('profile')
   const [activeView, setActiveView] = useState<PreviewMode>('portfolio')
   const [mobilePane, setMobilePane] = useState<'edit' | 'preview'>('edit')
+  const [template, setTemplate] = useState<TemplateId>(() => readTemplate())
   const previousResume = useRef(resume)
   const resumeRef = useRef(resume)
   const pendingSave = useRef<number | null>(null)
@@ -354,14 +357,20 @@ function App() {
     }
   }
 
-  const downloadDraft = () => {
-    const file = new Blob([`${JSON.stringify(resume, null, 2)}\n`], { type: 'application/json' })
-    const url = URL.createObjectURL(file)
+  const downloadFile = (contents: string, filename: string, type: string) => {
+    const url = URL.createObjectURL(new Blob([contents], { type }))
     const link = document.createElement('a')
     link.href = url
-    link.download = 'openresume-draft.json'
+    link.download = filename
     link.click()
     window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+  const downloadDraft = () => downloadFile(`${JSON.stringify(resume, null, 2)}\n`, 'openresume-draft.json', 'application/json')
+  const downloadJsonResume = () => downloadFile(`${JSON.stringify(toJsonResume(resume), null, 2)}\n`, 'resume.json', 'application/json')
+  const downloadWebsite = () => downloadFile(renderStaticSite(resume, template), 'index.html', 'text/html')
+  const chooseTemplate = (next: TemplateId) => {
+    setTemplate(next)
+    saveTemplate(next)
   }
 
   const importDraft = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -373,7 +382,11 @@ function App() {
     try {
       if (file.name.toLowerCase().endsWith('.json')) {
         if (file.size > 5_000_000) throw new Error('Choose a draft file smaller than 5 MB.')
-        setImportReview({ resume: parseResumeJson(await file.text()), sourceName: file.name, extractedText: null })
+        const text = await file.text()
+        let parsed: unknown = null
+        try { parsed = JSON.parse(text) } catch { /* reported by parseResumeJson below */ }
+        const imported = isJsonResume(parsed) ? fromJsonResume(parsed) : parseResumeJson(text)
+        setImportReview({ resume: imported, sourceName: file.name, extractedText: null })
       } else {
         const extractedText = await extractResumeText(file)
         setImportReview({ resume: mapResumeTextToDraft(extractedText), sourceName: file.name, extractedText })
@@ -472,9 +485,11 @@ function App() {
             <div className="privacy-note"><span className="privacy-lock" aria-hidden="true">⌑</span><div><strong>Your draft stays yours.</strong><span>Your content stays in this browser.</span></div></div>
             <div className="rail-actions">
               <button ref={importButton} className="rail-action" type="button" disabled={isImporting} onClick={() => importInput.current?.click()}>{isImporting ? 'Reading resume…' : 'Import resume'}</button>
+              <button className="rail-action" type="button" onClick={downloadJsonResume}>Export JSON Resume</button>
+              <button className="rail-action" type="button" onClick={downloadWebsite}>Download website</button>
               <button className="rail-action restore-button" type="button" onClick={restoreSample}>Restore sample content</button>
             </div>
-            <p className="import-hint">PDF, DOCX, or OpenResume JSON · processed on this device</p>
+            <p className="import-hint">“Download website” saves one index.html in the chosen template; upload it to any static host to share. PDF, DOCX, JSON Resume, or OpenResume JSON · processed on this device</p>
             <input ref={importInput} className="visually-hidden" type="file" accept=".pdf,.docx,.json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/json" aria-hidden="true" tabIndex={-1} onChange={importDraft} />
             {importMessage && <p className="import-error" role="alert">{importMessage}</p>}
           </div>
@@ -490,8 +505,8 @@ function App() {
           </div>
         </main>
         <section className={`preview-panel ${mobilePane === 'edit' ? 'mobile-hidden' : ''}`} aria-label="Live preview">
-          <div className="preview-toolbar"><div className="preview-heading"><span className="preview-live-mark"><span /></span><span>LIVE PREVIEW</span><span className="preview-separator">/</span><span className="preview-device">WEB</span></div><div className="preview-toolbar-actions"><div className="preview-controls" role="group" aria-label="Preview format"><button className={activeView === 'portfolio' ? 'selected' : ''} type="button" aria-pressed={activeView === 'portfolio'} onClick={() => setActiveView('portfolio')}>Portfolio</button><button className={activeView === 'resume' ? 'selected' : ''} type="button" aria-pressed={activeView === 'resume'} onClick={() => setActiveView('resume')}>Resume</button></div><button className="mobile-print" type="button" onClick={printResume}><Icon name="print" size={15} /><span>PDF</span></button></div></div>
-          <div className="preview-canvas"><div className="preview-page-label"><span>{activeView === 'portfolio' ? 'PERSONAL SITE' : 'RESUME FORMAT'}</span><span className="page-status"><span /> UP TO DATE</span></div><div className="preview-scroll" key={activeView}>{activeView === 'portfolio' ? <PortfolioPreview resume={resume} onEdit={editSection} /> : <ResumePreview resume={resume} onEdit={editSection} />}</div></div>
+          <div className="preview-toolbar"><div className="preview-heading"><span className="preview-live-mark"><span /></span><span>LIVE PREVIEW</span><span className="preview-separator">/</span><span className="preview-device">WEB</span></div><div className="preview-toolbar-actions"><div className="preview-controls" role="group" aria-label="Preview format"><button className={activeView === 'portfolio' ? 'selected' : ''} type="button" aria-pressed={activeView === 'portfolio'} onClick={() => setActiveView('portfolio')}>Portfolio</button><button className={activeView === 'resume' ? 'selected' : ''} type="button" aria-pressed={activeView === 'resume'} onClick={() => setActiveView('resume')}>Resume</button></div><label className="template-picker"><span className="visually-hidden">Resume template</span><select aria-label="Resume template" value={template} onChange={(event) => chooseTemplate(event.target.value as TemplateId)}>{TEMPLATES.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}</select></label><button className="mobile-print" type="button" onClick={printResume}><Icon name="print" size={15} /><span>PDF</span></button></div></div>
+          <div className="preview-canvas"><div className="preview-page-label"><span>{activeView === 'portfolio' ? 'PERSONAL SITE' : 'RESUME FORMAT'}</span><span className="page-status"><span /> UP TO DATE</span></div><div className="preview-scroll" key={activeView}>{activeView === 'portfolio' ? <PortfolioPreview resume={resume} onEdit={editSection} /> : <ResumePreview resume={resume} onEdit={editSection} template={template} />}</div></div>
           <div className="preview-footnote"><span aria-hidden="true">↳</span> {saveState === 'sample' ? 'This is a sample profile. Make it yours as you edit.' : 'Your content stays on this device.'}</div>
         </section>
       </div>

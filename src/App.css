@@ -738,3 +738,18 @@
   .resume-entry-top span, .resume-entry-sub { color: #40484c; font-size: 10.5px; }
   .resume-entry ul { color: #40484c; font-size: 11px; line-height: 1.45; }
 }
+
+/* Templates (Resume view). Classic is the default styling above. */
+.template-picker select { min-height: 28px; border: 1px solid var(--line); background: var(--app-bg); color: var(--ink); font: 11px var(--mono); padding: 0 6px; }
+.resume-page.template-modern { background: #ffffff; color: #14213d; }
+.resume-page.template-modern .resume-header { border-bottom: 0; border-left: 4px solid #2457c5; padding-left: 16px; }
+.resume-page.template-minimal { background: #ffffff; color: #111111; font-family: "Helvetica Neue", Arial, sans-serif; }
+.resume-page.template-minimal .resume-header { border-bottom-color: #111111; }
+.resume-page.template-serif { background: #fbf8f2; color: #2b2420; font-family: Georgia, "Times New Roman", serif; }
+.resume-page.template-serif .resume-header { border-bottom-color: #8a3b23; }
+.resume-page:is(.template-modern, .template-minimal, .template-serif) :is(h2, h4) { color: inherit; }
+.resume-page:is(.template-modern, .template-minimal, .template-serif) :is(p, li, ul, span, .resume-contact, .resume-entry-sub) { color: inherit; opacity: 0.85; }
+.resume-page.template-modern .resume-section-heading > h3 { color: #2457c5; }
+.resume-page.template-minimal .resume-section-heading > h3 { color: #111111; }
+.resume-page.template-serif .resume-section-heading > h3 { color: #8a3b23; }
+.resume-page:is(.template-modern, .template-minimal, .template-serif) .resume-section-heading { border-bottom-color: rgba(0, 0, 0, 0.15); }
